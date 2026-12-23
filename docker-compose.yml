@@ -3,6 +3,8 @@ services:
 
   web:
     build: .
+    env_file:
+      - ./mysite/.env
     command: uvicorn main:shop_app --host 0.0.0.0 --port 8000
     volumes:
       - .:/app
@@ -19,12 +21,12 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in mysite/.env}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
   nginx:
-    build: ./nginx
+    build: ./nginix
     ports:
       - "80:80"
     volumes:

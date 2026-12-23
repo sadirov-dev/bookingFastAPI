@@ -3,7 +3,9 @@ from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.ext.declarative import declarative_base
 
 
-DB_URL = "postgresql://postgres:01031990@localhost/bookingFastAPI"
+from mysite.config import required_env
+
+DB_URL = required_env("DATABASE_URL")
 engine = create_engine(DB_URL)
 
 
